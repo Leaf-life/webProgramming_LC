@@ -1,6 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Players } from './players';
 import './playGameMulti.css';
+import { GameEvent, GameNotifier } from './gameNotifier';
 
 export function PlayGameMulti() {
   const navigate = useNavigate();
@@ -54,6 +56,7 @@ export function PlayGameMulti() {
         </div>
       </header>
       <main>
+        <Players userName={userName}/>
         <p>Score: {score}</p>
         <p style={{ color: 'antiquewhite' }}>webSocket goes here</p>
         <div className="buttons">
