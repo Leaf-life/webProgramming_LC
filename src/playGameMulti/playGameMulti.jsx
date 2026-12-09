@@ -58,7 +58,6 @@ export function PlayGameMulti() {
       <main>
         <Players userName={userName}/>
         <p>Score: {score}</p>
-        <p style={{ color: 'antiquewhite' }}>webSocket goes here</p>
         <div className="buttons">
           <button type="button" className="redButton" onClick={() => chooseButton(1)}>red button</button>
           <button type="button" className="greenButton" onClick={() => chooseButton(2)}>green button</button>
