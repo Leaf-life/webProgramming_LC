@@ -72,7 +72,7 @@ apiRouter.get('/dad-joke', async (_req, res, next) => {
 apiRouter.delete('/auth/logout', async (req, res) => {
   const user = await DB.getUserByToken(req.cookies[authCookieName]);
   if (user) {
-    DB.updateUserRemoveAuth(user);
+    await DB.updateUserRemoveAuth(user);
   }
   res.clearCookie(authCookieName);
   res.status(204).end();
