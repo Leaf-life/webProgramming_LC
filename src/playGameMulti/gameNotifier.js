@@ -21,10 +21,10 @@ class GameEventNotifier {
     const protocol = window.location.protocol === 'http:' ? 'ws' : 'wss';
     this.socket = new WebSocket(`${protocol}://${window.location.hostname}:${port}/ws`);
     this.socket.onopen = (event) => {
-      this.receiveEvent(new EventMessage('Simon', GameEvent.System, { msg: 'connected' }));
+      this.receiveEvent(new EventMessage('startup', GameEvent.System, { msg: 'connected' }));
     };
     this.socket.onclose = (event) => {
-      this.receiveEvent(new EventMessage('Simon', GameEvent.System, { msg: 'disconnected' }));
+      this.receiveEvent(new EventMessage('startup', GameEvent.System, { msg: 'disconnected' }));
     };
     this.socket.onmessage = async (msg) => {
       try {
@@ -44,7 +44,7 @@ class GameEventNotifier {
   }
 
   removeHandler(handler) {
-    this.handlers.filter((h) => h !== handler);
+    this.handlers = this.handlers.filter((h) => h !== handler);
   }
 
   receiveEvent(event) {
@@ -52,7 +52,7 @@ class GameEventNotifier {
 
     this.events.forEach((e) => {
       this.handlers.forEach((handler) => {
-        handler(e);
+        handler(event);
       });
     });
   }
